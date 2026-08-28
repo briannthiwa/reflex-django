@@ -4,7 +4,12 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'dev-only-secret-key')
 DEBUG = os.getenv('DEBUG', '1') == '1'
-ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()]
+ALLOWED_HOSTS = [                                                               
+        '127.0.0.1',                                                                
+        'localhost',                                                                
+        'reflex-django.onrender.com',                                               
+        '.onrender.com',  # Matches any subdomain on onrender.com                   
+    ]                 
 
 INSTALLED_APPS = [
     'django.contrib.admin',
