@@ -19,8 +19,8 @@ def assign_delivery(delivery, rider, actor):
     if getattr(rider, 'role', None) != 'RIDER':
         raise ValidationError('Selected user is not a rider.')
     delivery.assigned_rider = rider
-    transition_delivery(delivery, Delivery.Status.ASSIGNED, actor, 'Rider assigned.')
-    return delivery
+    delivery.save(update_fields=['assigned_rider'])
+    return transition_delivery(delivery, Delivery.Status.ASSIGNED, actor, 'Rider assigned.')
 
 @transaction.atomic
 def transition_delivery(delivery, new_status, actor, note=''):
