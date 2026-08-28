@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="card"><h1>Confirm delivery {{delivery.public_id}}</h1><p>This mock represents QR/order confirmation after successful delivery.</p><form method="post">{% csrf_token %}{{form.as_p}}<button class="btn">Confirm scan</button></form></div>{% endblock %}

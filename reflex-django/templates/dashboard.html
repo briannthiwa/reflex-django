@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Dashboard — Reflex{% endblock %}{% block content %}
+<h1>Delivery Operations Dashboard</h1><p>Retailer → dispatcher → rider → delivery confirmation.</p>
+<div class="grid"><div class="card"><h3>Total</h3><strong>{{stats.total}}</strong></div><div class="card"><h3>Open</h3><strong>{{stats.open}}</strong></div><div class="card"><h3>Delivered</h3><strong>{{stats.delivered}}</strong></div></div>
+<h2>Recent deliveries</h2><table class="table"><tr><th>Ref</th><th>Customer</th><th>Status</th><th>Rider</th></tr>{% for d in deliveries %}<tr><td><a href="{% url 'delivery-detail' d.id %}">{{d.public_id}}</a></td><td>{{d.customer_name}}</td><td><span class="badge">{{d.get_status_display}}</span></td><td>{{d.assigned_rider|default:'Unassigned'}}</td></tr>{% empty %}<tr><td colspan="4">No deliveries yet.</td></tr>{% endfor %}</table>
+{% if user.role == 'RETAILER' or user.role == 'ADMIN' %}<p><a class="btn" href="{% url 'delivery-create' %}">New delivery</a></p>{% endif %}{% endblock %}
