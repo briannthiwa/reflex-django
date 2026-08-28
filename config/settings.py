@@ -93,4 +93,7 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 20,
 }
 
-CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if v.strip()]
+CSRF_TRUSTED_ORIGINS = [                                                        
+        'https://reflex-django.onrender.com',                                       
+    ]
+   
